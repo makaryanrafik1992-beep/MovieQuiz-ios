@@ -122,6 +122,7 @@ final class MovieQuizViewController: UIViewController {
     
     private func showNextQuestionOrResults() {
         if currentQuestionIndex == questions.count - 1 {
+            imageView.layer.borderColor = UIColor.clear.cgColor
             
             let text = "Ваш результат: \(correctAnswers)/10"
             let viewModel = QuizResultsViewModel(
@@ -164,5 +165,10 @@ final class MovieQuizViewController: UIViewController {
         let viewModel = self.convert(model: firstQuestion)
         show(quiz: viewModel)
         super.viewDidLoad()
+       
+        imageView.layer.masksToBounds=true
+        imageView.layer.cornerRadius = 20
+        imageView.layer.borderWidth=8
+        imageView.layer.borderColor=UIColor.clear.cgColor
     }
 }
