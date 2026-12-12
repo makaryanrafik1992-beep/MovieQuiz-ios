@@ -157,6 +157,12 @@ final class MovieQuizViewController: UIViewController {
     }
     
     override func viewDidLoad(){
+        
+        currentQuestionIndex = 0
+        correctAnswers = 0
+        let firstQuestion = questions[self.currentQuestionIndex]
+        let viewModel = self.convert(model: firstQuestion)
+        show(quiz: viewModel)
         super.viewDidLoad()
     }
 }
